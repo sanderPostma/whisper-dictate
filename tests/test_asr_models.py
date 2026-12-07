@@ -25,14 +25,14 @@ class OpenRouterModelMappingTests(unittest.TestCase):
     def test_openrouter_model_ids(self):
         self.assertEqual(openrouter_model_id("gpt-transcribe"), "openai/gpt-transcribe")
         self.assertEqual(openrouter_model_id("openai/gpt-transcribe"), "openai/gpt-transcribe")
-        self.assertEqual(openrouter_model_id("mai-transcribe-2"), "microsoft/mai-transcribe-2")
-        self.assertEqual(openrouter_model_id("microsoft/mai-transcribe-2"), "microsoft/mai-transcribe-2")
+        self.assertEqual(openrouter_model_id("mai-transcribe-2.5"), "microsoft/mai-transcribe-2.5")
+        self.assertEqual(openrouter_model_id("microsoft/mai-transcribe-2.5"), "microsoft/mai-transcribe-2.5")
         with self.assertRaises(ValueError):
             openrouter_model_id("non-existent-model")
 
     def test_openrouter_provider_tags(self):
         self.assertEqual(openrouter_provider_tag("openai/gpt-transcribe"), "openai")
-        self.assertEqual(openrouter_provider_tag("microsoft/mai-transcribe-2"), "azure")
+        self.assertEqual(openrouter_provider_tag("microsoft/mai-transcribe-2.5"), "azure")
         self.assertEqual(openrouter_provider_tag("custom/model"), "custom")
 
 

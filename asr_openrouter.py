@@ -58,10 +58,10 @@ def build_request_body(model_name, wav_bytes, language=None, prompt=None):
         body["language"] = language
     if prompt and str(prompt).strip():
         # OpenRouter does not normalize prompt. gpt-transcribe takes it under
-        # its provider slug. MAI-Transcribe-2 has no prompt; keyword hints are
+        # its provider slug. MAI-Transcribe-2.5 has no prompt; keyword hints are
         # provider.options.azure.phraseList.phrases.
         tag = openrouter_provider_tag(model_id)
-        if model_id == "microsoft/mai-transcribe-2":
+        if model_id == "microsoft/mai-transcribe-2.5":
             phrases = vocabulary_phrases(prompt)
             if phrases:
                 body["provider"] = {"options": {tag: {"phraseList": {"phrases": phrases}}}}

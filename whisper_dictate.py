@@ -1976,7 +1976,7 @@ class WhisperDictate:
             "qwen3-asr-1.7b",
             "---",
             "gpt-transcribe",
-            "mai-transcribe-2",
+            "mai-transcribe-2.5",
         ]
         group = None
         self.model_items = {}
@@ -2624,7 +2624,7 @@ def main():
     parser.add_argument(
         "--model",
         default=None,
-        help="ASR model (e.g. base, large, distil-large-v3, qwen3-asr-1.7b, gpt-transcribe, mai-transcribe-2)"
+        help="ASR model (e.g. base, large, distil-large-v3, qwen3-asr-1.7b, gpt-transcribe, mai-transcribe-2.5)"
     )
     parser.add_argument(
         "--language", "-l",

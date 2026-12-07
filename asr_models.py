@@ -9,13 +9,13 @@ QWEN_MODELS = {
 OPENROUTER_MODELS = {
     "gpt-transcribe": "openai/gpt-transcribe",
     "openai/gpt-transcribe": "openai/gpt-transcribe",
-    "mai-transcribe-2": "microsoft/mai-transcribe-2",
-    "microsoft/mai-transcribe-2": "microsoft/mai-transcribe-2",
+    "mai-transcribe-2.5": "microsoft/mai-transcribe-2.5",
+    "microsoft/mai-transcribe-2.5": "microsoft/mai-transcribe-2.5",
 }
 
 OPENROUTER_PROVIDER_TAGS = {
     "openai/gpt-transcribe": "openai",
-    "microsoft/mai-transcribe-2": "azure",
+    "microsoft/mai-transcribe-2.5": "azure",
 }
 
 

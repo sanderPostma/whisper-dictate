@@ -10,7 +10,7 @@ from whisper_dictate import WhisperDictate
 def app():
     a = object.__new__(WhisperDictate)
     a.config = {
-        "model": "mai-transcribe-2",
+        "model": "mai-transcribe-2.5",
         "language": "en",
         "fallback_models": ["gpt-transcribe", "qwen3-asr-1.7b", "base"],
         "remote_server": {"enabled": True, "model": "medium"},
@@ -35,7 +35,7 @@ class FallbackWalkTests(unittest.TestCase):
 
     def test_walk_skips_the_model_that_just_failed(self):
         a = app()
-        a.config["fallback_models"] = ["mai-transcribe-2", "gpt-transcribe", "base"]
+        a.config["fallback_models"] = ["mai-transcribe-2.5", "gpt-transcribe", "base"]
         calls = []
 
         def one(_audio, model, _prompt, _timeout):
@@ -45,7 +45,7 @@ class FallbackWalkTests(unittest.TestCase):
             return "heard"
 
         a._transcribe_one = one
-        text = a._transcribe_fallbacks(object(), None, skip="mai-transcribe-2")
+        text = a._transcribe_fallbacks(object(), None, skip="mai-transcribe-2.5")
         self.assertEqual(text, "heard")
         self.assertEqual(calls, ["gpt-transcribe", "base"])
 
